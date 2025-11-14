@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Instrumentos</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>🎸 Lista de Instrumentos</h2>
+
+        <a th:href="@{/instrumento/form}" class="btn btn-primary mb-3">Cadastrar Novo Instrumento</a>
+        <a th:href="@{/}" class="btn btn-secondary mb-3 float-right">Voltar ao Início</a>
+        
+        <div th:if="${mensagemSucesso}" class="alert alert-success" role="alert" th:text="${mensagemSucesso}"></div>
+        <div th:if="${mensagemErro}" class="alert alert-danger" role="alert" th:text="${mensagemErro}"></div>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Instrumento</th>
+                    <th>Tipo</th>
+                    <th>Marca/Modelo</th>
+                    <th>Estado</th>
+                    <th>Professor ID</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="instrumento : ${instrumentos}">
+                    <td th:text="${instrumento.id}">1</td>
+                    <td th:text="${instrumento.nomeInstrumento}">Piano de Cauda</td>
+                    <td th:text="${instrumento.tipo}">Teclado</td>
+                    <td th:text="${instrumento.marca} + '/' + ${instrumento.modelo}">Yamaha/C7</td>
+                    <td><span th:text="${instrumento.estado}" th:class="${instrumento.estado == 'novo' ? 'badge badge-success' : (instrumento.estado == 'bom' ? 'badge badge-info' : 'badge badge-danger')}">Bom</span></td>
+                    <td th:text="${instrumento.professor != null ? instrumento.professor.id : 'N/A'}">1</td>
+                    <td>
+                        <a th:href="@{/instrumento/edit/{id}(id=${instrumento.id})}" class="btn btn-sm btn-warning">Editar</a>
+                        <a th:href="@{/instrumento/delete/{id}(id=${instrumento.id})}" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza que deseja excluir este instrumento?');">Excluir</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

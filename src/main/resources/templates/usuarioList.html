@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Usuários</title>
+    <link rel="stylesheet" 
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+
+<body>
+
+    <div class="container mt-4">
+
+        <h2 class="mb-4">Lista de Usuários</h2>
+
+        <a th:href="@{/usuario/form}" class="btn btn-success mb-3">Cadastrar Novo Usuário</a>
+        
+        <!-- Back to home button -->
+        <a th:href="@{/}" class="btn btn-secondary mt-3">Voltar para página inicial</a>
+        
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Login</th>
+                    <th>Roles</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="u : ${usuarios}">
+                    <td th:text="${u.id}"></td>
+                    <td th:text="${u.nome}"></td>
+                    <td th:text="${u.login}"></td>
+
+                    <td>
+                        <span th:each="r : ${u.roles}"
+                              th:text="${r.nome} + ' '" 
+                              class="badge badge-info">
+                        </span>
+                    </td>
+
+                    <td>
+                        <a th:href="@{'/usuario/edit/' + ${u.id}}" 
+                           class="btn btn-primary btn-sm">Editar</a>
+
+                        <a th:href="@{'/usuario/delete/' + ${u.id}}" 
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Deseja excluir este usuário?');">
+                           Excluir
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        
+
+    </div>
+
+</body>
+</html>

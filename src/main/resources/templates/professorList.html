@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Professores</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>👨‍🏫 Lista de Professores</h2>
+
+        <a th:href="@{/professor/form}" class="btn btn-primary mb-3">Cadastrar Novo Professor</a>
+        <a th:href="@{/}" class="btn btn-secondary mb-3 float-right">Voltar ao Início</a>
+        
+        <div th:if="${mensagemSucesso}" class="alert alert-success" role="alert" th:text="${mensagemSucesso}"></div>
+        <div th:if="${mensagemErro}" class="alert alert-danger" role="alert" th:text="${mensagemErro}"></div>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Telefone</th>
+                    <th>Especialidade</th>
+                    <th>Contratação</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="professor : ${professores}">
+                    <td th:text="${professor.id}">1</td>
+                    <td th:text="${professor.nome}">João Silva</td>
+                    <td th:text="${professor.email}">joao@escola.com</td>
+                    <td th:text="${professor.telefone}">(83) 98888-0000</td>
+                    <td th:text="${professor.especialidade}">Piano</td>
+                    <td th:text="${#temporals.format(professor.dataContratacao, 'dd/MM/yyyy')}">01/01/2020</td>
+                    <td>
+                        <a th:href="@{/professor/edit/{id}(id=${professor.id})}" class="btn btn-sm btn-warning">Editar</a>
+                        <a th:href="@{/professor/delete/{id}(id=${professor.id})}" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza que deseja excluir este professor?');">Excluir</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

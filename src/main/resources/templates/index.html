@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Escola de Música - Início</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+
+<body>
+    <div class="container mt-5">
+        
+        <div class="jumbotron">
+            <h1 class="display-4">🎶 Bem-vindo à Escola de Música!</h1>
+            <p class="lead">Sistema de Gerenciamento de Aulas, Usuários e Recursos.</p>
+            <hr class="my-4">
+            <p>Utilize os links abaixo para acessar as funcionalidades do sistema:</p>
+        </div>
+
+        <div class="row">
+
+            <!-- Aulas -->
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">📅 Aulas</h5>
+                        <p class="card-text">Gerencie o agendamento, status e detalhes das aulas.</p>
+                        <a th:href="@{/aula/list}" class="btn btn-info btn-block">Ver Aulas</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professores -->
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">👨‍🏫 Professores</h5>
+                        <p class="card-text">Cadastre e administre informações dos professores.</p>
+                        <a th:href="@{/professor/list}" class="btn btn-info btn-block">Ver Professores</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instrumentos -->
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">🎸 Instrumentos</h5>
+                        <p class="card-text">Gerencie os instrumentos disponíveis e seu estado.</p>
+                        <a th:href="@{/instrumento/list}" class="btn btn-info btn-block">Ver Instrumentos</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Segunda linha com Usuários e Perfis -->
+        <div class="row mt-4">
+
+            <!-- Usuários -->
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">👥 Usuários</h5>
+                        <p class="card-text">Gerencie logins, permissões e perfis de acesso.</p>
+                        <a th:href="@{/usuario/list}" class="btn btn-info btn-block">Ver Usuários</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roles -->
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">🔐 Perfis (Roles)</h5>
+                        <p class="card-text">Defina e administre níveis de acesso no sistema.</p>
+                        <a th:href="@{/role/list}" class="btn btn-info btn-block">Ver Perfis</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</body>
+</html>

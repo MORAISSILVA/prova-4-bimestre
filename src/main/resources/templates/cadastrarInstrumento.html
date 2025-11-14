@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${instrumento.id} ? 'Editar Instrumento' : 'Cadastrar Instrumento'"></title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <h2 th:text="${instrumento.id} ? 'Editar Instrumento' : 'Cadastrar Novo Instrumento'"></h2>
+        
+        <form th:action="@{/instrumento/save}" th:object="${instrumento}" method="post">
+            
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label for="nomeInstrumento">Nome do Instrumento:</label>
+                <input type="text" class="form-control" id="nomeInstrumento" th:field="*{nomeInstrumento}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="tipo">Tipo (Cordas, Sopro, etc.):</label>
+                <input type="text" class="form-control" id="tipo" th:field="*{tipo}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="marca">Marca:</label>
+                <input type="text" class="form-control" id="marca" th:field="*{marca}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="modelo">Modelo:</label>
+                <input type="text" class="form-control" id="modelo" th:field="*{modelo}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="estado">Estado:</label>
+                <select class="form-control" id="estado" th:field="*{estado}" required>
+                    <option value="novo">Novo</option>
+                    <option value="bom">Bom</option>
+                    <option value="manutenção necessária">Manutenção Necessária</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="professorId">ID do Professor Responsável:</label>
+                <input type="number" class="form-control" id="professorId" 
+                       th:field="*{professor.id}" 
+                       th:value="${instrumento.professor != null ? instrumento.professor.id : ''}"
+                       placeholder="ID do Professor (opcional)">
+            </div>
+            
+            <button type="submit" class="btn btn-success">Salvar Instrumento</button>
+            <a th:href="@{/instrumento/list}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</body>
+</html>

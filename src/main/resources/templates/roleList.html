@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Roles</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <h2 class="mb-4">Lista de Roles</h2>
+
+    <!-- flash messages -->
+    <div th:if="${mensagemSucesso}" class="alert alert-success" role="alert" th:text="${mensagemSucesso}"></div>
+    <div th:if="${mensagemErro}" class="alert alert-danger" role="alert" th:text="${mensagemErro}"></div>
+
+    <a th:href="@{/role/form}" class="btn btn-success mb-3">Cadastrar Novo Role</a>
+    <a th:href="@{/}" class="btn btn-secondary mt-3">Voltar para página inicial</a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${roles}">
+            <td th:text="${r.id}"></td>
+            <td th:text="${r.nome}"></td>
+            <td>
+                <a th:href="@{'/role/edit/' + ${r.id}}" class="btn btn-primary btn-sm">Editar</a>
+
+                <!-- show delete link only when role has no users; otherwise show disabled button with explanation -->
+                <span th:if="${#lists.isEmpty(r.usuarios)}">
+                    <a th:href="@{'/role/delete/' + ${r.id}}" class="btn btn-danger btn-sm" onclick="return confirm('Deseja excluir este role?');">Excluir</a>
+                </span>
+                <span th:if="${!#lists.isEmpty(r.usuarios)}">
+                    <button class="btn btn-danger btn-sm" disabled title="Não é possível excluir: role associado a usuários">Excluir</button>
+                </span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Back to home button -->
+    
+</div>
+</body>
+</html>

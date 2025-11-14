@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${aula.id} ? 'Editar Aula' : 'Cadastrar Nova Aula'"></title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <h2 th:text="${aula.id} ? 'Editar Aula' : 'Cadastrar Nova Aula'"></h2>
+        
+        <form th:action="@{/aula/save}" th:object="${aula}" method="post">
+            
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label for="dataHora">Data e Hora de Início:</label>
+                <input type="datetime-local" class="form-control" id="dataHora" th:field="*{dataHora}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="duracaoMinutos">Duração (minutos):</label>
+                <input type="number" class="form-control" id="duracaoMinutos" th:field="*{duracaoMinutos}" min="5" required>
+            </div>
+
+            <div class="form-group">
+                <label for="tipoAula">Tipo de Aula:</label>
+                <select class="form-control" id="tipoAula" th:field="*{tipoAula}" required>
+                    <option value="">Selecione o Tipo</option>
+                    <option value="individual">Individual</option>
+                    <option value="em grupo">Em Grupo</option>
+                    <option value="teoria">Teoria</option>
+                    <option value="prática">Prática</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="nivel">Nível:</label>
+                <select class="form-control" id="nivel" th:field="*{nivel}" required>
+                    <option value="">Selecione o Nível</option>
+                    <option value="iniciante">Iniciante</option>
+                    <option value="intermediário">Intermediário</option>
+                    <option value="avançado">Avançado</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status:</label>
+                <select class="form-control" id="status" th:field="*{status}" required>
+                    <option value="agendada">Agendada</option>
+                    <option value="concluída">Concluída</option>
+                    <option value="cancelada">Cancelada</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="professorId">Professor:</label>
+                <select class="form-control" id="professorId" th:field="*{professor.id}">
+                    <option value="">-- Nenhum --</option>
+                    <option th:each="prof : ${professores}"
+                            th:value="${prof.id}"
+                            th:text="${prof.nome + ' (' + prof.especialidade + ')' }"></option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-success">Salvar Aula</button>
+            <a th:href="@{/aula/list}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</body>
+</html>

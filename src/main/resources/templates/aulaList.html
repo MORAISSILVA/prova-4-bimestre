@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Aulas</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>📚 Lista de Aulas</h2>
+
+        <a th:href="@{/aula/form}" class="btn btn-primary mb-3">Cadastrar Nova Aula</a>
+        <a th:href="@{/}" class="btn btn-secondary mb-3 ml-2">Voltar ao Início</a>
+        
+        <div th:if="${mensagemSucesso}" class="alert alert-success" role="alert" th:text="${mensagemSucesso}"></div>
+        <div th:if="${mensagemErro}" class="alert alert-danger" role="alert" th:text="${mensagemErro}"></div>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Data/Hora</th>
+                    <th>Duração (min)</th>
+                    <th>Tipo</th>
+                    <th>Nível</th>
+                    <th>Status</th>
+                    <th>Professor ID</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="aula : ${aulas}">
+                    <td th:text="${aula.id}">1</td>
+                    <td th:text="${#temporals.format(aula.dataHora, 'dd/MM/yyyy HH:mm')}">15/11/2025 10:00</td>
+                    <td th:text="${aula.duracaoMinutos}">60</td>
+                    <td th:text="${aula.tipoAula}">Prática</td>
+                    <td th:text="${aula.nivel}">Intermediário</td>
+                    <td><span th:text="${aula.status}" th:class="${aula.status == 'agendada' ? 'badge badge-info' : (aula.status == 'concluída' ? 'badge badge-success' : 'badge badge-danger')}">Agendada</span></td>
+                    <td th:text="${aula.professor != null ? aula.professor.id : 'N/A'}">1</td>
+                    <td>
+                        <a th:href="@{/aula/edit/{id}(id=${aula.id})}" class="btn btn-sm btn-warning">Editar</a>
+                        <a th:href="@{/aula/delete/{id}(id=${aula.id})}" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza que deseja excluir esta aula?');">Excluir</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
